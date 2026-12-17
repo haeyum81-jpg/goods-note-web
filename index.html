@@ -1,0 +1,318 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="K-컬처 굿즈 비즈니스 올인원 MD 실전 부트캠프"><meta name="theme-color" content="#b9bdf5">
+<style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style></head><body><meta name="claude:viewport-fit-sides" content="cover">
+<title>K-컬처 굿즈 비즈니스 올인원 MD 실전 부트캠프</title>
+<meta name="claude:search" content="K-컬처 굿즈 교육과정 수업 관리 앱. 주차별 시간표, 과제 마감, 수업 메모를 관리하고 캘린더 파일을 저장한다. 수업 플래너, 학습 다이어리.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* goods hang-tag header, sticker D-day, rounded cards, icon tab bar */
+:root{--bg:#f8f8fe;--card:#fff;--ink:#23244a;--sub:#53557a;--line:#e6e7f6;--acc:#3f42a8;--soft:#e9eafc;--on:#fff;--tag:#b9bdf5;--tagink:#1f2066;--tagsub:#1f2066;--pop:#fff3bf;--popink:#4a3a00;--pink:#e58bc6;--due:#96307a;--duebg:#fce6f3;--shadow:none;--disp:"IBM Plex Sans KR",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0d24;--card:#181836;--ink:#f0f0ff;--sub:#b9bbdd;--line:#303060;--acc:#a9acff;--soft:#272766;--on:#0d0d24;--tag:#2f3270;--tagink:#fff;--tagsub:#dcdcff;--pop:#f9e0a0;--popink:#2b2200;--pink:#dc8cc9;--due:#ffc2ec;--duebg:#4d1d43;--shadow:none;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0d24;--card:#181836;--ink:#f0f0ff;--sub:#b9bbdd;--line:#303060;--acc:#a9acff;--soft:#272766;--on:#0d0d24;--tag:#2f3270;--tagink:#fff;--tagsub:#dcdcff;--pop:#f9e0a0;--popink:#2b2200;--pink:#dc8cc9;--due:#ffc2ec;--duebg:#4d1d43;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans KR",sans-serif;word-break:keep-all}
+main{max-width:560px;margin:0 auto;padding-block:14px calc(100px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header tag */
+header{position:relative;background:var(--tag);color:var(--tagink);border-radius:22px;padding:20px 20px 18px;overflow:hidden}
+header::after{content:"";position:absolute;top:18px;right:18px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 5px rgba(255,255,255,.22)}
+h1{font:400 27px/1.25 var(--disp);margin:0;padding-right:36px;text-wrap:balance}
+header .sub{color:var(--tagsub)}
+#today{display:inline-block;margin-top:10px;background:var(--pop);color:var(--popink);font-weight:700;border-radius:99px;padding:3px 12px}
+.bar{height:10px;background:rgba(255,255,255,.22);border-radius:99px;margin:16px 0 7px;overflow:hidden}.bar i{display:block;height:100%;min-width:10px;background:var(--pop);border-radius:99px}
+#progtext{font-weight:500;color:var(--tagink)}
+#status{margin-top:10px;padding-top:9px;border-top:1.5px dashed rgba(255,255,255,.3);font-size:12px}
+body:not([data-v=home]) header{padding:14px 18px;border-radius:16px}
+body:not([data-v=home]) h1{font-size:19px}
+body:not([data-v=home]) :is(.bar,#progtext,#status){display:none}
+body:not([data-v=home]) #today{margin-top:8px}
+body:not([data-v=home]) header::after{top:14px}
+
+h2{font:400 20px/1.3 var(--disp);margin:28px 0 10px;letter-spacing:.01em}
+.sub{color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums}
+.list{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.row{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.row.cls{flex-wrap:wrap;row-gap:8px;align-items:center;border-top:0;padding-block:8px}
+.row.cls.head{padding-top:14px;border-top:1px solid var(--line)}.row.cls.head:first-child{border-top:0}
+.row.cls:last-child{padding-bottom:14px}
+.row>.slot{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.time{font-size:12.5px;font-weight:700;color:var(--acc);background:var(--soft);border-radius:7px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.title{font-weight:500;line-height:1.45}
+.empty{background:transparent;border:1.5px dashed var(--line);border-radius:18px;padding:16px;text-align:center;margin:0}
+
+.day{display:flex;align-items:center;gap:8px;font-weight:700;margin:20px 0 8px;font-size:15px}
+.day.now{color:var(--acc)}.day.now span{font-size:12px;background:var(--pop);color:var(--popink);border-radius:99px;padding:1px 10px}
+.day.off{color:var(--sub);font-weight:500;justify-content:space-between;margin:10px 0;padding:9px 14px;border:1.5px dashed var(--line);border-radius:12px;font-size:14px}
+
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:start}
+.task .t{font-weight:700;font-size:16px}
+.task .acts{grid-column:2/-1;display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
+.chip{display:inline-block;font:400 17px/1 var(--disp);padding:8px 11px 7px;border-radius:10px;background:var(--pop);color:var(--popink);white-space:nowrap;transform:rotate(3deg)}
+.chip.due{background:var(--duebg);color:var(--due)}
+.memo{font-size:13px;color:var(--sub);white-space:pre-wrap}
+.cls .memo{margin-top:5px;background:var(--bg);border-radius:8px;padding:6px 9px}
+.done .t{text-decoration:line-through;color:var(--sub)}
+
+button,input,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer}
+button:active{transform:scale(.97)}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700;border-radius:14px;padding:13px}
+dialog button.pri{padding:8px 16px;border-radius:10px}
+button.mini{flex:none;font-size:12.5px;font-weight:500;padding:5px 11px;border:0;background:var(--soft);color:var(--acc)}
+select,input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+select{font:inherit;color:inherit}
+label{display:block;font-size:13px;color:var(--sub);min-width:0}
+#pop{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pop);color:var(--popink);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}
+input[type=checkbox]{width:22px;height:22px;margin-top:2px;padding:0;accent-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+form{display:grid;gap:10px;margin-top:10px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.weeknav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;text-align:center;background:var(--card);border-radius:18px;padding:10px;box-shadow:var(--shadow)}
+.weeknav b{font:400 22px/1.3 var(--disp)}
+.weeknav button{border:0;background:var(--soft);color:var(--acc);font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:7px max(8px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--sub);font-size:12px;padding:2px 0}
+nav svg{width:48px;height:28px;padding:3px 13px;border-radius:99px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{color:var(--acc);font-weight:700}nav button[aria-selected=true] svg{background:var(--soft)}
+dialog{width:min(92vw,480px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px}
+dialog::backdrop{background:rgba(13,15,40,.55)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:0;min-width:0}legend{font-size:13px;color:var(--sub);padding:0 4px}fieldset label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px 5px 9px}fieldset label:has(:checked){background:var(--soft);border-color:var(--acc)}fieldset input[type=checkbox]{margin:0;width:16px;height:16px}
+.err{color:var(--due);font-size:13px;min-height:1em}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+/* readability pass */
+body{font-size:16px;line-height:1.55}
+header{border-radius:18px}header::after{display:none}
+h1{font-weight:700;font-size:22px;padding-right:0}
+body:not([data-v=home]) h1{font-size:19px}
+.bar i{background:var(--pink)}
+.bar{background:rgba(255,255,255,.7)}#status{border-top-color:rgba(31,32,102,.25)}
+:root[data-theme=dark] .bar{background:rgba(255,255,255,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar{background:rgba(255,255,255,.22)}}
+h2,.weeknav b{font-weight:700}h2{font-size:18px}
+.sub,.memo{font-size:13.5px}
+.list{background:none;border-radius:0;overflow:visible}
+.row,.row:first-child{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.row.cls,.row.cls.head,.row.cls.head:first-child,.row.cls:last-child{border:1px solid var(--line);padding:13px 14px}
+.title,.task .t{font-weight:700;font-size:16px}
+.time{font-size:13px}
+.chip{font:700 14px/1.4 var(--disp);padding:4px 10px;border-radius:8px;transform:none;background:var(--duebg);color:var(--due)}
+.chip.due{background:var(--due);color:var(--card)}
+button.mini{font-size:13.5px;padding:6px 12px}
+nav button{font-size:12.5px}
+</style>
+<script>document.body.dataset.v="home"</script>
+<main>
+<div id="pop" role="alert" hidden><b id="pop-text"></b><button id="pop-ok">확인</button></div>
+<header>
+<h1>K-컬처 굿즈 비즈니스 올인원 MD 실전 부트캠프</h1>
+<div class="sub" id="today"></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="sub" id="progtext"></div>
+<div class="sub" id="status" role="status">저장한 내용을 불러오는 중</div>
+</header>
+<section id="v-home"></section>
+<section id="v-week" hidden>
+ <div class="weeknav"><button id="prev">이전</button><div id="wlabel"></div><button id="next">다음</button></div>
+ <div id="weeklist"></div>
+ <h2>일정 추가</h2>
+ <form id="fe"><input id="e-title" placeholder="팀 모임" aria-label="일정 이름">
+  <div class="two"><input id="e-date" type="date" aria-label="날짜"><input id="e-time" type="time" aria-label="시간"></div>
+  <button class="pri">일정 추가</button><div class="err" id="e-err"></div></form>
+</section>
+<section id="v-task" hidden>
+ <h2>과제 추가</h2>
+ <form id="ft"><input id="t-title" placeholder="포트폴리오 초안 제출" aria-label="과제 제목">
+  <textarea id="t-body" rows="3" placeholder="상세 내용" aria-label="상세 내용"></textarea>
+  <div class="two"><input id="t-date" type="date" aria-label="마감일"><input id="t-time" type="time" aria-label="마감 시간"></div>
+  <fieldset id="t-alerts"><legend>알림 (마감일 기준)</legend><label><input type="checkbox" value="0"> 당일</label><label><input type="checkbox" value="1" checked> 1일 전</label><label><input type="checkbox" value="2"> 2일 전</label><label><input type="checkbox" value="3"> 3일 전</label><label><input type="checkbox" value="7"> 7일 전</label></fieldset>
+  <label>알림 받을 시간<input id="t-at" type="time" value="09:00"></label>
+  <button class="pri">과제 추가</button><div class="err" id="t-err"></div></form>
+ <h2>과제 목록</h2><div id="tasklist"></div>
+</section>
+<section id="v-memo" hidden>
+ <h2>정보 정리</h2>
+ <form id="fm"><input id="m-title" placeholder="준비물, 링크, 강의실" aria-label="제목"><textarea id="m-body" rows="3" aria-label="내용" placeholder="내용"></textarea>
+  <button class="pri">메모 저장</button><div class="err" id="m-err"></div></form>
+ <input id="search" placeholder="메모 검색" aria-label="메모 검색" style="margin:22px 0 10px">
+ <div id="memolist"></div>
+</section>
+<section id="v-alarm" hidden>
+ <h2>알림 추가</h2>
+ <form id="fr"><input id="r-title" placeholder="과제 확인하기" aria-label="알림 이름">
+  <div class="two"><label>시작 날짜<input id="r-date" type="date"></label><label>알림 시간<input id="r-time" type="time"></label></div>
+  <div class="two"><label>반복<select id="r-repeat"><option value="none">반복 안 함</option><option value="daily">매일</option><option value="weekday">평일마다</option><option value="weekly">매주</option></select></label><label>반복 종료일<input id="r-until" type="date"></label></div>
+  <div class="two"><label>울리는 횟수<select id="r-rings"><option value="1">1번</option><option value="2">2번</option><option value="3">3번</option><option value="5">5번</option></select></label><label>다시 울림 간격<select id="r-gap"><option value="5">5분</option><option value="10">10분</option><option value="30">30분</option></select></label></div>
+  <button class="pri">알림 추가</button><div class="err" id="r-err"></div></form>
+ <h2>과제 알림</h2><div id="taskalerts"></div>
+ <h2>내 알림</h2><div id="remlist"></div><div class="err" id="r-msg" role="status"></div>
+ <h2>휴대폰 알림 받기</h2>
+ <p class="sub">이 앱은 열려 있을 때만 화면에 알려줘요. 닫아도 알림을 받으려면 캘린더 파일을 저장해 휴대폰 캘린더에 추가하세요. 알림 하나만 넣으려면 그 알림의 '파일' 버튼을 누르세요.</p>
+ <label>수업 알림 시간<select id="lead"><option value="10">10분 전</option><option value="30" selected>30분 전</option><option value="60">1시간 전</option><option value="120">2시간 전</option></select></label>
+ <p class="sub">아래 버튼은 수업, 과제, 일정, 알림을 모두 담아요. 이미 가져온 일정은 중복될 수 있어요.</p>
+ <button class="pri" id="ics">전체 캘린더 파일 저장</button><div class="err" id="ics-msg" role="status"></div>
+</section>
+</main>
+<nav role="tablist">
+<button data-v="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>오늘</button><button data-v="week" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>주차</button><button data-v="task" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.5l3 3 5-6"/></svg>과제</button><button data-v="memo" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5zM14 20v-5h5M9 9h6"/></svg>메모</button><button data-v="alarm" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0112 0v6l1.5 1.5h-15zM10 21h4"/></svg>알림</button>
+</nav>
+<dialog id="dlg"><b id="d-title"></b><textarea id="d-body" rows="6" aria-label="수업 메모" style="margin:10px 0"></textarea>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button id="d-close">닫기</button><button class="pri" id="d-save">메모 저장</button></div></dialog>
+<dialog id="adlg"><b>과제 수정</b><div style="display:grid;gap:8px;margin:10px 0"><label>제목<input id="a-name"></label><label>상세 내용<textarea id="a-body" rows="5"></textarea></label><div class="two"><label>마감일<input id="a-date" type="date"></label><label>마감 시간<input id="a-time" type="time"></label></div><fieldset id="a-alerts"><legend>알림 (마감일 기준)</legend><label><input type="checkbox" value="0"> 당일</label><label><input type="checkbox" value="1" checked> 1일 전</label><label><input type="checkbox" value="2"> 2일 전</label><label><input type="checkbox" value="3"> 3일 전</label><label><input type="checkbox" value="7"> 7일 전</label></fieldset><label>알림 받을 시간<input id="a-at" type="time"></label><div class="err" id="a-err"></div></div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button id="a-close">닫기</button><button class="pri" id="a-save">수정 저장</button></div></dialog>
+<script>
+const RAW=`개강식|12-16 10 13 오리엔테이션;12-16 10 13 홀랜드 직업흥미검사
+브랜딩의 이해|12-17 브랜딩의 개념 및 굿즈 비즈니스 이해;12-17 AI 활용 콘셉트 개발 및 아이디어 도출
+AI 리터러시|12-18 생성형 AI 작동 원리 및 도구별 특성과 활용 범위 이해;12-21 9 13 굿즈 업무별 AI활용 및 프롬프트 라이브러리 구축
+현직자 특강|12-21 14 18 굿즈 MD의 주요 직무 및 현업 사례;12-21 14 18 굿즈 MD 직무역량, 커리어패스 및 취업 전략 Q&A
+AI 굿즈 브랜딩 기획 워크숍|12-22 브랜드 전략·비주얼 및 아이덴티티 기획;12-23 생성형 AI기반 굿즈 기획·디자인 시각화;12-24 9 13 굿즈 목업 제작 및 상품화 프로세스 이해
+굿즈 MD 상품 기획 실무|12-24 14 18 굿즈 MD 직무 및 상품 개발 프로세스 이해;12-29 AI기반 상품 트렌드 리서치 및 경쟁상품 분석;12-30 타깃 고객과 브랜드 전략을 반영한 굿즈 상품기획
+직무탐색 및 포트폴리오|12-28 자기소개·직무역량 및 AI 첨삭 포트폴리오 초안 완성;01-04 개인별 포트폴리오 점검 및 1:1 코칭
+굿즈 제작 프로세스 및 품질 관리|01-05 굿즈 유형별 소재·인쇄·가공 및 제작 프로세스 이해;01-06 제작 원가 산출, MOQ 및 견적·발주 관리
+시장 조사 및 팀프로젝트 기획|01-07 굿즈 시장 조사 방법론 (정성/정량);01-08 타겟 고객 페르소나 설정 및 니즈 분석
+AI융합 굿즈 디자인 기초|01-11 디자인 기초 원리의 이해, 브랜드 아이덴티티 시각화;01-12 AI이미지 생성·편집 및 디자인 개선;01-13 디자인 컨셉트 시각화 및 굿즈 디자인 시안·목업 제작;01-14 AI 결과물 디자인 완성도 평가 및 팀별 크리틱
+IP 기반 굿즈 브랜딩 및 콘셉트 기획|01-15 K-컬처 IP 및 캐릭터·팬덤 기반 굿즈 브랜드 사례 분석;01-18 IP특성 반영 굿즈 브랜드 콘셉트 및 차별화 전략 수립;01-19 팀별 브랜드 아이덴티티 및 굿즈 상품 라인업 기획
+굿즈개발 미니 해커톤|01-20 팀별 굿즈 브랜드 기획·디자인·마케팅 전략 수립;01-21 AI활용 굿즈 디자인 고도화 및 제품 목업 제작;01-22 상품 구성, 제작가능성 및 비즈니스 모델 검토;01-25 팀별 미니 프로젝트 결과 발표 및 포트폴리오 제작
+현장실습|01-26 팝업스토어 방문, 굿즈 시장 정보 수집;01-27 분석 보고서 작성 및 공유
+굿즈 유통채널 및 마케팅 전략|01-28 온라인 유통 채널 / 글로벌 유통 채널 및 수출 기초;01-29 굿즈 마케팅 전략 수립 : 4P, STP 분석;02-01 팬덤 마케팅·인플루언서 마케팅 전략 이해
+생성형 AI 기반 브랜드 영상 콘텐츠 제작|02-02 SNS 콘텐츠 기획 및 AI 제작 실습;02-03 AI 활용 굿즈 홍보 이미지·영상 패키지 제작;02-04 AI 번역활용 글로벌 마케팅 콘텐츠
+창업기본 교육|02-05 AI 시대의 기업가 정신;02-05 AI 솔루션 : 창업 비즈니스 발굴
+프로젝트 역량 진단 및 팀구성|02-10 14 18 기획·디자인·AI활용 역량 고려 팀편성 및 역할 분담
+K-컬처 굿즈 기업 연계 실전 프로젝트|02-11 기업 프로젝트 오리엔테이션;${["02-12","02-15","02-16","02-17","02-18","02-19","02-22","02-23","02-24","02-25","02-26","03-02"].map((d,i)=>d+" K-컬처 기업 실무 프로젝트 수행("+(i+1)+")").join(";")}
+프로젝트 아카이빙|03-03 포트폴리오 최종 업데이트(1);03-04 포트폴리오 최종 업데이트(2);03-05 프로젝트별 포트폴리오 SNS 콘텐츠 제작 및 업로드
+부트캠프|03-08 실전 모의 면접 / 면접 피드백 및 보완 계획 수립
+성과발표회 및 수료식|03-09 9 13 프로젝트 성과발표회, 수료식 등`;
+const CLASSES=[];RAW.split("\n").forEach((line,n)=>{const [mod,list]=line.split("|");list.split(";").forEach(s=>{const m=s.match(/^(\d\d)-(\d\d) (?:(\d+) (\d+) )?(.*)$/);const y=m[1]==="12"?2026:2027;
+const start=!m[3]?"09:30":m[3]==="10"?"10:00":m[3]==="14"?"14:30":"09:30";const end=!m[4]?"18:30":m[4]==="13"?(m[3]==="10"?"13:00":"13:30"):"18:30";
+CLASSES.push({key:"c"+CLASSES.length,date:`${y}-${m[1]}-${m[2]}`,start,end,title:m[5],mod:`${n+1}차시 ${mod}`})})});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",dateStyle:"short",timeStyle:"short"}).format(new Date());
+const today=()=>now().slice(0,10);
+const day=s=>Date.parse(s+"T00:00:00Z")/864e5;
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
+const label=s=>`${+s.slice(5,7)}/${+s.slice(8)} (${"일월화수목금토"[new Date(s).getUTCDay()]})`;
+const W0=day("2026-12-14"),weekOf=s=>Math.floor((day(s)-W0)/7)+1;
+let week=Math.min(13,Math.max(1,weekOf(today()))),items={},col=null,armed=null,ready=false;
+const all=t=>Object.entries(items).filter(([,v])=>v.type===t).map(([id,v])=>({id,...v}));
+const del=id=>`<button class="mini" data-del="${esc(id)}">${armed===id?"삭제 확인":"삭제"}</button>`;
+function classRow(c,i,list){const note=items["n-"+c.key],p=list[i-1],head=!p||p.start!==c.start||p.mod!==c.mod;return `<div class="row cls ${head?"head":""}">${head?`<div class="slot"><span class="time">${c.start}~${c.end}</span><span class="sub">${esc(c.mod)}</span></div>`:""}<div><div class="title">${esc(c.title)}</div>${note&&note.body?`<div class="memo">${esc(note.body)}</div>`:""}</div><button class="mini" data-note="${c.key}">메모</button></div>`}
+const eventRow=e=>`<div class="row"><div><div class="sub">${e.time||"시간 미정"} · 내 일정</div><div>${esc(e.title)}</div></div>${del(e.id)}</div>`;
+function dday(d){const n=day(d)-day(today());return n<0?`${-n}일 지남`:n===0?"D-day":"D-"+n}
+function taskRow(t){const urgent=!t.done&&day(t.date)-day(today())<=2;return `<div class="row task ${t.done?"done":""}"><input type="checkbox" data-done="${esc(t.id)}" ${t.done?"checked":""} aria-label="완료"><div><div class="t">${esc(t.title)}</div>${t.body?`<div class="memo">${esc(t.body)}</div>`:""}<div class="sub">${label(t.date)} ${esc(t.time)}</div><div class="sub">알림: ${esc(alertText(t))}</div></div>${t.done?"<span></span>":`<span class="chip ${urgent?"due":""}">${dday(t.date)}</span>`}<div class="acts"><button class="mini" data-alert="${esc(t.id)}">수정</button>${del(t.id)}</div></div>`}
+const box=(h,empty)=>h?`<div class="list">${h}</div>`:`<p class="sub empty">${empty}</p>`;
+const sortKey=x=>x.date+(x.time||"99");
+function dayRows(d){return CLASSES.filter(c=>c.date===d).map(classRow).join("")+all("event").filter(e=>e.date===d).map(eventRow).join("")}
+function render(){
+ const t=today(),passed=new Set(CLASSES.filter(c=>c.date<t).map(c=>c.date)).size,total=new Set(CLASSES.map(c=>c.date)).size;
+ $("today").textContent=label(t)+" · "+(weekOf(t)>=1&&weekOf(t)<=13?weekOf(t)+"주차":"교육 기간 외");
+ $("prog").style.width=passed/total*100+"%";$("progtext").textContent=`수업일 ${total}일 중 ${passed}일 지남`;
+ const open=all("task").filter(x=>!x.done).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+ const next=CLASSES.map(c=>c.date).filter(d=>d>t).sort()[0];
+ $("v-home").innerHTML=`<h2>마감이 가까운 과제</h2>${box(open.filter(x=>day(x.date)-day(t)<=7).map(taskRow).join(""),"7일 안에 마감인 과제가 없어요. 과제 탭에서 추가할 수 있어요.")}<h2>오늘 수업</h2>${box(dayRows(t),"오늘은 일정이 없어요.")}`+(next?`<h2>다음 수업 ${label(next)}</h2>${box(dayRows(next))}`:"");
+ const mon=W0+(week-1)*7;$("wlabel").innerHTML=`<b>${week}주차</b><div class="sub">${label(iso(mon))} ~ ${label(iso(mon+6))}</div>`;
+ let h="";for(let i=0;i<7;i++){const d=iso(mon+i),r=dayRows(d);if(!r&&i>4)continue;h+=r?`<div class="day ${d===t?"now":""}">${label(d)}${d===t?"<span>오늘</span>":""}</div>${box(r)}`:`<div class="day off ${d===t?"now":""}">${label(d)}${d===t?" 오늘":""}<small>일정 없음</small></div>`}
+ $("weeklist").innerHTML=h;
+ $("tasklist").innerHTML=box([...open,...all("task").filter(x=>x.done)].map(taskRow).join(""),"아직 과제가 없어요. 위에서 이름과 마감일을 입력해 추가하세요.");
+ $("taskalerts").innerHTML=box(open.filter(x=>alertsOf(x).length).map(x=>`<div class="row"><div><div>${esc(x.title)}</div><div class="sub">마감 ${label(x.date)} ${esc(x.time)} · 알림 ${esc(alertText(x))}</div></div><button class="mini" data-alert="${esc(x.id)}">수정</button></div>`).join(""),"과제 탭에서 과제를 추가하면 여기에 알림이 보여요.");
+ $("remlist").innerHTML=box(all("remind").sort((a,b)=>sortKey(a).localeCompare(sortKey(b))).map(remRow).join(""),"아직 알림이 없어요. 이름, 날짜, 시간을 입력해 추가하세요.");
+ sync();
+ const q=$("search").value.trim().toLowerCase();
+ $("memolist").innerHTML=box(all("memo").filter(m=>(m.title+m.body).toLowerCase().includes(q)).sort((a,b)=>b.at-a.at).map(m=>`<div class="row"><div><b>${esc(m.title)}</b><div class="memo">${esc(m.body)}</div></div>${del(m.id)}</div>`).join(""),q?"검색 결과가 없어요.":"준비물, 링크, 팀 정보를 적어 두세요.");
+}
+const LS="goods-planner";
+function local(){try{items=JSON.parse(localStorage.getItem(LS))||{}}catch{}ready=true;$("status").textContent="이 기기의 브라우저에만 저장돼요";render()}
+async function save(id,v){
+ if(!ready){$("status").textContent="아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.";return false}
+ const old=items[id];if(v)items[id]=v;else delete items[id];render();
+ try{if(col){v?await col.doc(id).set(v):await col.doc(id).delete()}else localStorage.setItem(LS,JSON.stringify(items));return true}
+ catch{if(old)items[id]=old;else delete items[id];render();$("status").textContent="저장하지 못했어요. 다시 시도해 주세요.";return false}
+}
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function form(f,p,build){$(f).addEventListener("submit",async e=>{e.preventDefault();const v=build(),err=$(p+"-err");if(typeof v==="string"){err.textContent=v;return}err.textContent="";if(await save(newId(p),v))$(f).reset();else err.textContent="저장하지 못했어요."})}
+const val=id=>$(id).value.trim();
+form("fe","e",()=>!val("e-title")||!val("e-date")?"일정 이름과 날짜를 입력하세요.":(week=Math.min(13,Math.max(1,weekOf(val("e-date")))),{type:"event",title:val("e-title"),date:val("e-date"),time:val("e-time")}));
+form("ft","t",()=>{const v={type:"task",title:val("t-title"),body:val("t-body"),date:val("t-date"),time:val("t-time"),done:false,alerts:picked("t-alerts"),alertTime:val("t-at")};
+ return !v.title||!v.date?"과제 이름과 마감일을 입력하세요.":badAlert(v)||v});
+form("fm","m",()=>!val("m-title")?"제목을 입력하세요.":{type:"memo",title:val("m-title"),body:val("m-body"),at:Date.now()});
+form("fr","r",()=>{const v={type:"remind",title:val("r-title"),date:val("r-date"),time:val("r-time"),repeat:val("r-repeat"),until:val("r-until"),rings:+val("r-rings"),gap:+val("r-gap")};
+ if(!v.title||!v.date||!v.time)return "알림 이름, 날짜, 시간을 입력하세요.";
+ if(v.repeat!=="none"&&v.until&&v.until<v.date)return "반복 종료일은 시작 날짜 이후여야 해요.";
+ if(!occurs(v).length)return "이 기간에는 울릴 날이 없어요. 날짜를 확인하세요.";
+ if(v.repeat==="none"&&stamp(v.date,v.time)<Date.now())return "이미 지난 시간이에요.";return v});
+let noteKey=null,alertId=null;
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.v){document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("section").forEach(s=>s.hidden=s.id!=="v-"+b.dataset.v);document.body.dataset.v=b.dataset.v;scrollTo(0,0)}
+ if(b.dataset.del){if(armed===b.dataset.del){armed=null;save(b.dataset.del,null)}else{armed=b.dataset.del;render()}}
+ if(b.dataset.ics)saveIcs(b.dataset.ics,$("r-msg"));
+ if(b.dataset.alert){alertId=b.dataset.alert;const t=items[alertId];$("a-name").value=t.title;$("a-body").value=t.body||"";$("a-date").value=t.date;$("a-time").value=t.time||"";$("a-at").value=atime(t);$("a-err").textContent="";$("a-alerts").querySelectorAll("input").forEach(x=>x.checked=alertsOf(t).includes(+x.value));$("adlg").showModal()}
+ if(b.dataset.note){noteKey=b.dataset.note;$("d-title").textContent=CLASSES.find(c=>c.key===noteKey).title;$("d-body").value=items["n-"+noteKey]?.body||"";$("dlg").showModal()}});
+document.addEventListener("change",e=>{const id=e.target.dataset.done;if(id)save(id,{...items[id],done:e.target.checked})});
+$("a-close").onclick=()=>$("adlg").close();
+$("a-save").onclick=async()=>{const v={...items[alertId],title:val("a-name"),body:val("a-body"),date:val("a-date"),time:val("a-time"),alerts:picked("a-alerts"),alertTime:$("a-at").value},bad=!v.title||!v.date?"과제 제목과 마감일을 입력하세요.":badAlert(v);if(bad){$("a-err").textContent=bad;return}if(await save(alertId,v))$("adlg").close();else $("a-err").textContent="저장하지 못했어요. 다시 시도해 주세요."};
+$("d-close").onclick=()=>$("dlg").close();
+$("d-save").onclick=async()=>{const body=$("d-body").value.trim();if(await save("n-"+noteKey,body?{type:"note",body}:null))$("dlg").close()};
+$("prev").onclick=()=>{week=Math.max(1,week-1);render()};$("next").onclick=()=>{week=Math.min(13,week+1);render()};
+$("search").oninput=render;
+const atime=t=>t.alertTime||t.time||"18:00",alertsOf=t=>[...(t.alerts??[1])].sort((a,b)=>b-a);
+const dlabel=n=>n?n+"일 전":"당일";
+const alertAt=(t,n)=>stamp(t.date,atime(t))-n*864e5;
+const alertText=t=>alertsOf(t).length?alertsOf(t).map(dlabel).join(", ")+" "+atime(t):"알림 없음";
+const picked=id=>[...$(id).querySelectorAll("input:checked")].map(x=>+x.value);
+const badAlert=(v)=>v.alerts.length&&!v.alertTime?"알림 받을 시간을 입력하세요.":v.alerts.includes(0)&&v.alertTime>(v.time||"23:59")?"당일 알림 시간이 마감 시간보다 늦어요.":"";
+function occurs(r){const out=[],first=day(r.date),last=r.repeat==="none"?first:day(r.until||"2027-03-09");
+ for(let n=first;n<=last&&out.length<200;n++){const w=new Date(n*864e5).getUTCDay();if(r.repeat==="weekday"&&(w===0||w===6))continue;if(r.repeat==="weekly"&&(n-first)%7)continue;out.push(iso(n))}return out}
+const stamp=(d,t)=>Date.parse(`${d}T${t}:00+09:00`);
+const REP={none:"한 번",daily:"매일",weekday:"평일마다",weekly:"매주"};
+function remRow(r){return `<div class="row"><div><div>${esc(r.title)}</div><div class="sub">${label(r.date)} ${esc(r.time)} · ${REP[r.repeat]}${r.repeat==="none"?"":" ("+label(r.until||"2027-03-09")+"까지)"}${r.rings>1?` · ${r.gap}분 간격 ${r.rings}번`:""}</div></div><button class="mini" data-ics="${esc(r.id)}">파일</button>${del(r.id)}</div>`}
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem("goods-rang"))||[])}catch{}
+let audio=null;document.addEventListener("click",()=>{try{audio??=new AudioContext();audio.resume()}catch{}});
+function beep(){if(!audio)return;for(let i=0;i<3;i++){const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=880;o.start(audio.currentTime+i*.35);o.stop(audio.currentTime+i*.35+.2)}}
+function ring(k,text){if(seen.has(k))return;seen.add(k);try{localStorage.setItem("goods-rang",JSON.stringify([...seen].slice(-300)))}catch{}
+ $("pop-text").textContent=text;$("pop").hidden=false;beep();navigator.vibrate?.(300)}
+function check(){const t=Date.now();for(const x of all("task"))if(!x.done)for(const n of alertsOf(x)){const at=alertAt(x,n);if(t>=at&&t-at<6e4)ring(x.id+"@"+at,(n?`마감 ${n}일 전 · `:"오늘 마감 · ")+x.title)}for(const r of all("remind"))for(const d of occurs(r))for(let i=0;i<r.rings;i++){const at=stamp(d,r.time)+i*r.gap*6e4,k=r.id+"@"+at;
+ if(t>=at&&t-at<6e4)ring(k,r.title+" · "+r.time+(r.rings>1?` (${i+1}/${r.rings})`:""))}}
+setInterval(check,5000);
+function upcoming(){const L=[],add=(at,title)=>{if(at>Date.now())L.push({at,title})};
+ const blocks={};CLASSES.forEach(c=>{(blocks[c.date+c.start]??={...c,titles:[]}).titles.push(c.title)});
+ Object.values(blocks).forEach(c=>add(stamp(c.date,c.start)-$("lead").value*6e4,"수업 "+c.start+" · "+c.titles.join(" / ")));
+ all("task").filter(t=>!t.done).forEach(t=>alertsOf(t).forEach(n=>add(alertAt(t,n),(n?`과제 마감 ${n}일 전 · `:"오늘 과제 마감 · ")+t.title)));
+ all("event").forEach(e=>add(stamp(e.date,e.time||"09:00")-18e5,"일정 · "+e.title));
+ all("remind").forEach(r=>occurs(r).forEach(d=>{for(let i=0;i<r.rings;i++)add(stamp(d,r.time)+i*r.gap*6e4,r.title+(r.rings>1?` (${i+1}/${r.rings})`:""))}));
+ return L.sort((a,b)=>a.at-b.at)}
+function sync(){if(window.Android&&ready)window.Android.schedule(JSON.stringify(upcoming()))}
+try{const v=localStorage.getItem("goods-lead");if(v)$("lead").value=v}catch{}
+$("lead").onchange=()=>{try{localStorage.setItem("goods-lead",$("lead").value)}catch{}sync()};
+if(window.Android)$("lead").closest("section").querySelector("p").textContent="앱을 닫아도 휴대폰 알림이 와요. 알림 권한을 허용해 주세요. 캘린더에도 넣고 싶을 때만 파일을 저장하세요.";
+function ics(only){
+ const z=(d,t)=>new Date(`${d}T${t}:00+09:00`).toISOString().replace(/[-:]|\.000/g,"");
+ const tx=s=>String(s).replace(/[\\;,]/g,"\\$&").replace(/\n/g,"\\n");
+ const ev=(uid,start,end,title,...alarms)=>["BEGIN:VEVENT",`UID:${uid}@goods-note`,`DTSTAMP:${z(today(),"00:00")}`,`DTSTART:${start}`,`DTEND:${end}`,`SUMMARY:${tx(title)}`,...alarms.flatMap(a=>["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${tx(title)}`,`TRIGGER:${a}`,"END:VALARM"]),"END:VEVENT"];
+ const blocks={};CLASSES.forEach(c=>{const k=c.date+c.start;(blocks[k]??={...c,titles:[]}).titles.push(c.title)});
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//goods-note//KR"];
+ if(!only)Object.values(blocks).forEach(c=>L.push(...ev(c.key,z(c.date,c.start),z(c.date,c.end),c.titles.join(" / "),`-PT${$("lead").value}M`)));
+ if(!only)all("task").filter(t=>!t.done).forEach(t=>L.push(...ev(t.id,z(t.date,t.time||"18:00"),z(t.date,t.time||"18:00"),"[과제 마감] "+t.title,...alertsOf(t).map(n=>{const m=Math.round((alertAt(t,n)-stamp(t.date,t.time||"18:00"))/6e4);return `${m<0?"-":""}PT${Math.abs(m)}M`}))));
+ if(!only)all("event").forEach(x=>L.push(...ev(x.id,z(x.date,x.time||"09:00"),z(x.date,x.time||"09:00"),x.title,"-PT30M")));
+ all("remind").filter(r=>!only||r.id===only).forEach(r=>occurs(r).forEach(d=>L.push(...ev(r.id+d,z(d,r.time),z(d,r.time),r.title,...Array.from({length:r.rings},(_,i)=>`PT${i*r.gap}M`)))));
+ return L.concat("END:VCALENDAR").join("\r\n");
+}
+let dl=null;
+async function saveIcs(only,m){if(!dl){m.textContent="이 화면에서는 파일을 저장할 수 없어요. 웹 브라우저에서 열어 주세요.";return}
+ try{await dl.save({filename:"goods-class.ics",data:ics(only)});m.textContent="저장했어요. 파일을 열어 캘린더에 추가하세요."}catch(e){m.textContent=e.code==="declined"?"저장을 취소했어요.":"파일을 저장하지 못했어요. 웹 브라우저에서 다시 시도해 주세요."}}
+$("ics").onclick=()=>saveIcs(null,$("ics-msg"));
+$("pop-ok").onclick=()=>$("pop").hidden=true;
+render();
+(async()=>{
+ dl={save:async({filename,data})=>{const file=new File([data],filename,{type:"text/calendar"});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){throw{code:e.name==="AbortError"?"declined":"failed"}}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=filename;document.body.append(a);a.click();a.remove()}};
+ if(!window.claude?.use){local();return}
+ claude.use("downloads").then(d=>dl=d);
+ const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);const id=user&&await user.id();
+ if(!db||!id){local();return}
+ col=db.collection("data/users/"+id);
+ const slow=setTimeout(()=>$("status").textContent="불러오기가 늦어지고 있어요. 연결을 확인해 주세요.",10000);
+ col.onSnapshot(s=>{clearTimeout(slow);items={};s.docs.forEach(d=>items[d.id]={...d.data()});ready=true;$("status").textContent="내 계정에 저장돼요";render()},()=>{clearTimeout(slow);$("status").textContent="저장한 내용을 불러오지 못했어요. 다시 열어 주세요."});
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
